@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesin Pencari ESG</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .search-box { margin-bottom: 30px; }
+        .result-item { border-bottom: 1px solid #ddd; padding: 15px 0; }
+        .score { color: green; font-weight: bold; }
+        input[type="text"] { width: 300px; padding: 8px; }
+        button { padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Pencarian Berdasarkan Deskripsi</h1>
+    
+    <div class="search-box">
+        <form method="POST">
+            <input type="text" name="query" placeholder="Masukkan kata kunci..." value="{{ query }}">
+            <button type="submit">Cari</button>
+        </form>
+    </div>
+
+    {% if results %}
+        <h3>Hasil Pencarian untuk: "{{ query }}"</h3>
+        {% for item in results %}
+            <div class="result-item">
+                <strong>{{ item.name }}</strong> <span class="score">({{ item.score }}%)</span>
+                <p>{{ item.description[:250] }}...</p>
+            </div>
+        {% endfor %}
+    {% elif query %}
+        <p>Tidak ada hasil yang ditemukan.</p>
+    {% endif %}
+</body>
+</html>
